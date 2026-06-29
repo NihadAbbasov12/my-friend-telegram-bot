@@ -1,0 +1,23 @@
+[Unit]
+Description=Friend Telegram Bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Adjust the user and paths to match your VPS layout.
+User=friendbot
+WorkingDirectory=/opt/friend-bot
+# Loads BOT_TOKEN, API keys, etc. (systemd reads KEY=VALUE lines).
+EnvironmentFile=/opt/friend-bot/.env
+ExecStart=/opt/friend-bot/.venv/bin/python -m app
+Restart=on-failure
+RestartSec=5
+# Basic hardening.
+NoNewPrivileges=true
+ProtectSystem=full
+ProtectHome=read-only
+ReadWritePaths=/opt/friend-bot/data
+
+[Install]
+WantedBy=multi-user.target

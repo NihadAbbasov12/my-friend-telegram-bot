@@ -1,0 +1,17 @@
+services:
+  friendbot:
+    build: .
+    image: friend-bot:latest
+    container_name: friend-bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      # Named volume (not a host bind mount): Docker initialises it with the
+      # image's /app/data ownership (the non-root appuser), so SQLite can write
+      # to it without host UID/permission headaches.
+      - friendbot-data:/app/data
+    # The bot uses outbound long-polling only — no inbound ports needed.
+
+volumes:
+  friendbot-data:

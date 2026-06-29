@@ -1,0 +1,2 @@
+# Keeps the data/ directory in version control. The SQLite database is created
+# here at runtime and is gitignored.
